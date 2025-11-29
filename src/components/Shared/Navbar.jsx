@@ -1,9 +1,15 @@
+// src/components/Shared/Navbar.jsx
 import React, { useState } from "react";
-import { FaSearch, FaUserCircle, FaBars, FaTimes } from "react-icons/fa";
+import {
+  FaUserCircle,
+  FaBars,
+  FaTimes,
+  FaWhatsapp,
+} from "react-icons/fa";
 import { useSelector, useDispatch } from "react-redux";
 import { setUser } from "../../redux/authSlice";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";  // ✅ useNavigate for routing
+import { Link, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [showPopup, setShowPopup] = useState(false);
@@ -11,127 +17,147 @@ const Navbar = () => {
 
   const user = useSelector((state) => state.auth.user);
   const dispatch = useDispatch();
-  const navigate = useNavigate();  // ✅ navigation hook
+  const navigate = useNavigate();
 
-  // ✅ API base URL (auto handle localhost vs production)
-  const API_BASE_URL = import.meta.env.VITE_API_URL || "https://kushalyouth.com/";
+  const API_BASE_URL =
+    import.meta.env.VITE_API_URL || "https://kushalyouth.com/";
 
-const handleLogout = async () => {
-  try {
-    const res = await fetch(
-      "https://kushal-backend-y.onrender.com/api/v1/user/logout",
-      {
-        method: "GET",
-        credentials: "include",
-      }
-    );
+  const handleLogout = async () => {
+    try {
+      const res = await fetch(
+        "https://kushal-backend-y.onrender.com/api/v1/user/logout",
+        {
+          method: "GET",
+          credentials: "include",
+        }
+      );
 
-    const contentType = res.headers.get("content-type");
+      const contentType = res.headers.get("content-type");
 
-    if (res.ok) {
-      if (contentType && contentType.includes("application/json")) {
-        const data = await res.json();
+      if (res.ok) {
+        if (contentType && contentType.includes("application/json")) {
+          const data = await res.json();
 
-        if (data.success) {
-          dispatch(setUser(null));
-          setShowPopup(false);
-          navigate("/"); // ✅ Proper navigation
+          if (data.success) {
+            dispatch(setUser(null));
+            setShowPopup(false);
+            setMenuOpen(false);
+            navigate("/");
+          } else {
+            alert("Logout failed: " + data.message);
+          }
         } else {
-          alert("Logout failed: " + data.message);
+          const text = await res.text();
+          console.warn("Expected JSON, but received:", text);
+          alert("Unexpected response from server during logout.");
         }
       } else {
         const text = await res.text();
-        console.warn("Expected JSON, but received:", text);
-        alert("Unexpected response from server during logout.");
+        console.error(
+          "Logout failed, status:",
+          res.status,
+          "Response:",
+          text
+        );
+        alert(`Logout failed. Status: ${res.status}`);
       }
-    } else {
-      const text = await res.text();
-      console.error("Logout failed, status:", res.status, "Response:", text);
-      alert(`Logout failed. Status: ${res.status}`);
+    } catch (error) {
+      console.error("Error logging out:", error);
+      alert("Something went wrong during logout!");
     }
-  } catch (error) {
-    console.error("Error logging out:", error);
-    alert("Something went wrong during logout!");
-  }
-};
+  };
 
   return (
-    <header className="w-full bg-white shadow-md z-50 sticky top-0">
-      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-        {/* Logo */}
-       {/* Logo */}
-<div
-  className="flex items-center gap-2 text-2xl font-bold text-blue-600 cursor-pointer"
-  onClick={() => navigate("/")}   // ✅ useNavigate
->
-  <img
-    src="/logoky.png"
-    alt="Kushal Youth Logo"
-    className="w-10 h-10 rounded-full object-cover"
-  />
-  <span className="block">Kushal Youth</span>
-</div>
+    <header className="w-full sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-slate-800/80">
+      <div className="w-full px-3 sm:px-4 lg:px-8 py-3 flex items-center justify-between gap-4">
+        {/* Logo + brand (mobile + desktop) */}
+        <div
+          className="flex items-center gap-2 cursor-pointer"
+          onClick={() => navigate("/")}
+        >
+          <img
+            src="/logoky.png"
+            alt="Kushal Youth Logo"
+            className="w-9 h-9 rounded-full object-cover shadow-sm border border-slate-700"
+          />
+          <span className="text-slate-100 text-sm sm:text-base font-semibold tracking-wide">
+            Kushal Youth
+          </span>
+        </div>
 
-
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex gap-6 text-gray-700 font-medium">
-          <Link to="/" className="hover:text-blue-600 transition">Home</Link>
-          <Link to="/courses" className="hover:text-blue-600 transition">Courses</Link>
-          <Link to="/quizzes" className="hover:text-blue-600 transition">Quizzes</Link>
-          {/* <Link to="/gallery" className="hover:text-blue-600 transition">Gallery</Link> */}
-          <Link to="/about" className="hover:text-blue-600 transition">About</Link>
-          <Link to="/blog" className="hover:text-blue-600 transition">Blog</Link>
-          <Link to="/contact" className="hover:text-blue-600 transition">Contact</Link>
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex gap-6 text-sm font-medium">
+          {[
+            { to: "/", label: "Home" },
+            { to: "/courses", label: "Courses" },
+            { to: "/quizzes", label: "Quizzes" },
+            { to: "/about", label: "About" },
+            { to: "/blog", label: "Blog" },
+            { to: "/contact", label: "Contact" },
+          ].map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="text-slate-300 hover:text-emerald-300 transition"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Right Side */}
-        <div className="flex items-center gap-4">
-          {/* Search */}
-          <div className="hidden md:flex items-center bg-gray-100 px-3 py-1 rounded-full transition-all hover:bg-gray-200 hover:shadow-md">
-            <FaSearch className="text-gray-500 mr-2" />
-            <input
-              type="text"
-              placeholder="Search..."
-              className="bg-transparent outline-none text-sm w-52 focus:w-64 transition-all border-b-2 border-transparent focus:border-blue-500"
-            />
-          </div>
+        {/* Right side */}
+        <div className="flex items-center gap-3 md:gap-4">
+          {/* WhatsApp desktop button (replaces search) */}
+          <a
+            href="https://chat.whatsapp.com/GkKDb1xXc581zzCfNeLgyo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/70 bg-emerald-500/10 text-emerald-300 text-xs font-medium hover:bg-emerald-500/20 hover:text-emerald-100 transition"
+          >
+            <FaWhatsapp className="text-lg" />
+            <span>Join WhatsApp</span>
+          </a>
 
-          {/* User / Auth Buttons */}
+          {/* Auth */}
           {user ? (
-            <div
-              className="flex items-center gap-2 cursor-pointer"
+            <button
+              type="button"
               onClick={() => setShowPopup(true)}
+              className="flex items-center gap-2"
             >
-              <span className="hidden sm:block font-medium text-gray-700 hover:text-blue-600 transition">
+              <span className="hidden sm:block text-xs md:text-sm font-medium text-slate-200 hover:text-emerald-300 transition">
                 Hi, {user.fullname || "User"}
               </span>
               {user.avatar ? (
                 <img
                   src={user.avatar}
                   alt="avatar"
-                  className="w-9 h-9 rounded-full border-2 border-gray-300 hover:border-blue-600 transition"
+                  className="w-9 h-9 rounded-full border-2 border-slate-600 hover:border-emerald-400 transition"
                 />
               ) : (
-                <FaUserCircle className="text-3xl text-gray-700 hover:text-blue-600 transition" />
+                <FaUserCircle className="text-3xl text-slate-300 hover:text-emerald-300 transition" />
               )}
-            </div>
+            </button>
           ) : (
             <div className="hidden sm:flex gap-2">
-              <Link to="/login" className="px-4 py-2 text-gray-700 font-medium hover:text-blue-600 transition">
+              <Link
+                to="/login"
+                className="px-4 py-1.5 text-xs md:text-sm text-slate-200 font-medium hover:text-emerald-300 transition"
+              >
                 Login
               </Link>
               <Link
                 to="/signup"
-                className="px-5 py-2 bg-blue-600 text-white rounded-full shadow hover:bg-blue-700 transition"
+                className="px-5 py-1.5 text-xs md:text-sm bg-emerald-500 text-slate-950 rounded-full shadow hover:bg-emerald-400 transition font-semibold"
               >
                 Join Now
               </Link>
             </div>
           )}
 
-          {/* Hamburger */}
+          {/* Mobile menu icon */}
           <button
-            className="md:hidden text-2xl text-gray-700"
+            className="md:hidden text-2xl text-slate-200"
             onClick={() => setMenuOpen(true)}
           >
             <FaBars />
@@ -139,43 +165,87 @@ const handleLogout = async () => {
         </div>
       </div>
 
-      {/* ✅ Mobile Menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 md:hidden"
+            className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
+            {/* Right side drawer panel - light / whitish */}
             <motion.div
-              className="fixed top-0 right-0 w-3/4 max-w-sm h-full bg-white shadow-2xl p-6 flex flex-col gap-6"
+              className="absolute top-0 right-0 h-full w-4/5 max-w-xs bg-white text-slate-900 shadow-2xl border-l border-slate-200 flex flex-col"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.3 }}
             >
-              {/* Close */}
-              <button
-                className="absolute top-4 right-4 text-gray-600 text-2xl"
-                onClick={() => setMenuOpen(false)}
-              >
-                <FaTimes />
-              </button>
+              {/* Drawer header with logo + profile */}
+              <div className="flex items-center justify-between px-4 bg-white pt-4 pb-3 border-b border-slate-200">
+                <div className="flex items-center gap-2">
+                  <img
+                    src="/logoky.png"
+                    alt="Kushal Youth Logo"
+                    className="w-9 h-9 rounded-full object-cover border border-slate-300"
+                  />
+                  <div className="flex flex-col">
+                    <span className="text-sm font-semibold tracking-wide">
+                      Kushal Youth
+                    </span>
+                    {user && (
+                      <span className="text-[11px] text-slate-500">
+                        {user.fullname || "User"}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <button
+                  className="text-slate-500 text-2xl hover:text-emerald-500"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <FaTimes />
+                </button>
+              </div>
 
-              {/* Links */}
-              <nav className="flex flex-col gap-4 mt-10 text-gray-700 font-medium">
-                <Link to="/" onClick={() => setMenuOpen(false)}>Home</Link>
-                <Link to="/courses" onClick={() => setMenuOpen(false)}>Courses</Link>
-                <Link to="/quizzes" onClick={() => setMenuOpen(false)}>Quizzes</Link>
-                 {/* <Link to="/gallery" onClick={() => setMenuOpen(false)}>Gallery</Link> */}
-                <Link to="/about" onClick={() => setMenuOpen(false)}>About</Link>
-                <Link to="/blog" onClick={() => setMenuOpen(false)}>Blog</Link>
-                <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
+              {/* Mobile nav links */}
+              <nav className="flex bg-white flex-col gap-2 mt-4 px-4 text-sm font-medium">
+                {[
+                  { to: "/", label: "Home" },
+                  { to: "/courses", label: "Courses" },
+                  { to: "/quizzes", label: "Quizzes" },
+                  { to: "/about", label: "About" },
+                  { to: "/blog", label: "Blog" },
+                  { to: "/contact", label: "Contact" },
+                ].map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setMenuOpen(false)}
+                    className="py-2 px-2 rounded-lg hover:bg-emerald-50 hover:text-emerald-600 transition"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
               </nav>
 
-              {/* Mobile Auth */}
-              <div className="mt-auto flex flex-col gap-3">
+              {/* Divider */}
+              <div className="mt-4 mx-4 border-t border-slate-200" />
+
+              {/* Mobile auth + WhatsApp section */}
+              <div className="mt-3 px-4 pb-6 bg-white flex flex-col gap-3">
+                {/* WhatsApp button (common for both states) */}
+                <a
+                  href="https://chat.whatsapp.com/GkKDb1xXc581zzCfNeLgyo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full px-4 py-2 rounded-lg border border-emerald-500 text-emerald-600 font-medium flex items-center justify-center gap-2 hover:bg-emerald-50"
+                >
+                  <FaWhatsapp className="text-lg" />
+                  <span>Join WhatsApp Group</span>
+                </a>
+
                 {user ? (
                   <>
                     <div className="flex items-center gap-3">
@@ -183,12 +253,19 @@ const handleLogout = async () => {
                         <img
                           src={user.avatar}
                           alt="avatar"
-                          className="w-12 h-12 rounded-full border-2 border-gray-300"
+                          className="w-11 h-11 rounded-full border-2 border-slate-300"
                         />
                       ) : (
-                        <FaUserCircle className="text-4xl text-gray-700" />
+                        <FaUserCircle className="text-4xl text-slate-500" />
                       )}
-                      <span className="font-medium">{user.fullname || "User"}</span>
+                      <div className="flex flex-col">
+                        <span className="font-semibold">
+                          {user.fullname || "User"}
+                        </span>
+                        <span className="text-xs text-slate-500">
+                          Logged in
+                        </span>
+                      </div>
                     </div>
                     <button
                       onClick={handleLogout}
@@ -201,13 +278,15 @@ const handleLogout = async () => {
                   <>
                     <Link
                       to="/login"
-                      className="w-full px-4 py-2 text-center rounded-lg border border-blue-600 text-blue-600 font-medium hover:bg-blue-50"
+                      onClick={() => setMenuOpen(false)}
+                      className="w-full px-4 py-2 text-center rounded-lg border border-slate-300 text-slate-700 font-medium hover:bg-slate-50"
                     >
                       Login
                     </Link>
                     <Link
                       to="/signup"
-                      className="w-full px-4 py-2 text-center rounded-lg bg-blue-600 text-white font-medium shadow hover:bg-blue-700"
+                      onClick={() => setMenuOpen(false)}
+                      className="w-full px-4 py-2 text-center rounded-lg bg-emerald-500 text-white font-medium shadow hover:bg-emerald-400"
                     >
                       Join Now
                     </Link>
@@ -219,26 +298,26 @@ const handleLogout = async () => {
         )}
       </AnimatePresence>
 
-      {/* ✅ Popup */}
+      {/* User popup (desktop/mobile) */}
       <AnimatePresence>
         {showPopup && (
           <motion.div
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[80]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setShowPopup(false)}
           >
             <motion.div
-              className="bg-white w-96 rounded-2xl shadow-2xl p-6 relative"
-              initial={{ scale: 0.8, opacity: 0, y: -50 }}
+              className="bg-slate-900 w-96 max-w-full rounded-2xl shadow-2xl p-6 relative border border-slate-700"
+              initial={{ scale: 0.85, opacity: 0, y: -30 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.8, opacity: 0, y: -50 }}
+              exit={{ scale: 0.85, opacity: 0, y: -30 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
             >
               <button
-                className="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl"
+                className="absolute top-3 right-3 text-slate-400 hover:text-red-400 text-xl"
                 onClick={() => setShowPopup(false)}
               >
                 ✖
@@ -249,21 +328,22 @@ const handleLogout = async () => {
                   <img
                     src={user.avatar}
                     alt="avatar"
-                    className="w-20 h-20 mx-auto rounded-full border-4 border-blue-500 shadow-md"
+                    className="w-20 h-20 mx-auto rounded-full border-4 border-emerald-400 shadow-md"
                   />
                 ) : (
-                  <FaUserCircle className="text-6xl text-gray-600 mx-auto" />
+                  <FaUserCircle className="text-6xl text-slate-300 mx-auto" />
                 )}
-                <h2 className="mt-3 text-xl font-bold text-gray-800">
+                <h2 className="mt-3 text-xl font-bold text-slate-50">
                   Hi, {user?.fullname || "User"}
                 </h2>
-                <p className="text-sm text-gray-500">Welcome back 🚀</p>
+                <p className="text-sm text-slate-400">Welcome back 🚀</p>
               </div>
 
               <div className="space-y-4">
                 <Link
                   to="/attempted-quizzes"
-                  className="block w-full text-center px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 text-white font-medium shadow hover:from-blue-600 hover:to-blue-700 transition"
+                  onClick={() => setShowPopup(false)}
+                  className="block w-full text-center px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-400 to-sky-500 text-slate-950 font-medium shadow hover:from-emerald-300 hover:to-sky-400 transition"
                 >
                   Attempted Quizzes
                 </Link>

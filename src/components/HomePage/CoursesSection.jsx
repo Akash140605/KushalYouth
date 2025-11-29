@@ -1,93 +1,80 @@
-import { courses } from "../../data/courses";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+// src/components/HomePage/CoursesSection.jsx
+import React from "react";
 import { motion } from "framer-motion";
 
-const TrendingCourses = () => {
-  const navigate = useNavigate();
-  return (
-    <div className="max-w-7xl mx-auto px-6 py-20">
-      {/* Heading */}
-      <motion.div
-        className="text-center mb-14"
-        initial={{ opacity: 0, y: -40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-      >
-        <h2 className="text-lg text-blue-600 font-semibold uppercase tracking-wide relative inline-block">
-          Trending Now
-          <span className="absolute left-0 -bottom-1 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full"></span>
-        </h2>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-4">
-          Explore what's growing in popularity
-        </h1>
-        <p className="text-gray-600 mt-4 max-w-2xl mx-auto text-lg">
-          Discover the courses and programs that learners are enrolling in the
-          most right now.
-        </p>
-      </motion.div>
+const courses = [
+  {
+    title: "Basic Computer & IT Skills",
+    level: "Beginner",
+    duration: "6 weeks",
+    tag: "Most Popular",
+  },
+  {
+    title: "MS Office & Productivity",
+    level: "Beginner – Intermediate",
+    duration: "4 weeks",
+    tag: "Student Favorite",
+  },
+  {
+    title: "Digital Marketing Essentials",
+    level: "Intermediate",
+    duration: "8 weeks",
+    tag: "Career Focused",
+  },
+  {
+    title: "Tally & Accounting Basics",
+    level: "Beginner",
+    duration: "6 weeks",
+    tag: "Job Oriented",
+  },
+];
 
-      {/* Course Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10">
+const CoursesSection = () => {
+  return (
+    <div className="w-full">
+      <div className="text-center space-y-2 mb-6">
+        <h2 className="text-2xl md:text-3xl font-extrabold text-slate-50">
+          Trending Courses
+        </h2>
+        <p className="text-sm md:text-base text-slate-300 max-w-2xl mx-auto">
+          Explore high‑demand vocational and skill‑based programs chosen by
+          students just like you.
+        </p>
+      </div>
+
+      <div className="grid gap-5 md:gap-6 md:grid-cols-2">
         {courses.map((course, index) => (
           <motion.div
-            key={index}
-            className="bg-white rounded-2xl shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.2, duration: 0.6 }}
-            whileHover={{ scale: 1.05 }}
+            key={course.title}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.1, duration: 0.4 }}
+            whileHover={{ y: -6, rotateX: 3, rotateY: -3 }}
+            style={{ transformStyle: "preserve-3d" }}
+            className="group rounded-2xl border border-slate-800 bg-slate-900/80 p-5 md:p-6 hover:border-emerald-400/60 transition shadow-lg"
           >
-            {/* Image */}
-            <div className="relative">
-              <img
-                src={course.image}
-                alt={course.title}
-                className="rounded-t-2xl w-full h-44 object-cover"
-              />
-              {course.badge && (
-                <span className="absolute top-3 right-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs px-3 py-1 rounded-full shadow-md">
-                  {course.badge}
-                </span>
-              )}
-            </div>
-
-            {/* Content */}
-            <div className="p-5 flex flex-col flex-grow">
-              <p className="text-sm text-gray-500">{course.provider}</p>
-              <h3 className="text-lg font-bold text-gray-800 mt-1 line-clamp-2">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-lg font-semibold text-slate-50">
                 {course.title}
               </h3>
-              <p className="text-sm text-blue-600 mt-2 font-medium">
-                Build toward a degree
-              </p>
-              <p className="text-sm text-gray-500 mt-1">{course.tag}</p>
-
-              <Link to={`/course/detail/${course.id}`} className="mt-auto">
-                <motion.button
-                  className="mt-6 w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 rounded-xl font-semibold hover:shadow-lg transition"
-                  whileTap={{ scale: 0.95 }}
-                >
-                  Enroll Now
-                </motion.button>
-              </Link>
+              <span className="text-[11px] px-2 py-[2px] rounded-full bg-emerald-400/10 text-emerald-300 border border-emerald-400/30">
+                {course.tag}
+              </span>
+            </div>
+            <p className="text-xs md:text-sm text-slate-300 mb-3">
+              Learn from structured modules, hands‑on practice and regular quiz
+              assessments to build confidence.
+            </p>
+            <div className="flex items-center justify-between text-[11px] md:text-xs text-slate-300">
+              <span>Level: {course.level}</span>
+              <span>Duration: {course.duration}</span>
             </div>
           </motion.div>
         ))}
       </div>
-
-      {/* View All Button */}
-      <motion.div
-        className="mt-14 flex justify-center"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-      >
-        <button onClick={() => navigate("/courses")} className="px-8 py-3 border-2 border-blue-600 text-blue-600 rounded-xl font-semibold hover:bg-gradient-to-r hover:from-blue-600 hover:to-indigo-600 hover:text-white transition-all duration-300">
-          View All →
-        </button>
-      </motion.div>
     </div>
   );
 };
 
-export default TrendingCourses;
+export default CoursesSection;

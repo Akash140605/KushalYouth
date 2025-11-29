@@ -1,588 +1,589 @@
 export const mockPapers = [
-// 🔹 IT Clinic Quiz – 25 Qs
 {
-  courseId: 35,
-  title: "Technical Quiz Comptition",
-  totalMarks: 60,
-  description: "Celebrate Engineers Day with this quiz – 60 questions, multiple topics.",
-  totalQuestions: 60,
-  questions: [
-  {
-    qid: 1,
-    question: "Which of the following is not an OOP concept?",
-    options: ["Inheritance", "Encapsulation", "Polymorphism", "Compilation"],
-    correctAnswer: "Compilation",
-    marks: 1
-  },
-  {
-    qid: 2,
-    question: "A transformer works on the principle of:",
-    options: ["Electrostatic induction", "Mutual induction", "Self-induction", "Magnetic attraction"],
-    correctAnswer: "Mutual induction",
-    marks: 1
-  },
-  {
-    qid: 3,
-    question: "Which of the following is used to measure electric current?",
-    options: ["Voltmeter", "Ammeter", "Wattmeter", "Ohmmeter"],
-    correctAnswer: "Ammeter",
-    marks: 1
-  },
-  {
-    qid: 4,
-    question: "In thermodynamics, the first law is based on the principle of:",
-    options: ["Conservation of momentum", "Conservation of mass", "Conservation of energy", "Entropy increase"],
-    correctAnswer: "Conservation of energy",
-    marks: 1
-  },
-  {
-    qid: 5,
-    question: "Which programming language is primarily used for web development?",
-    options: ["C++", "Python", "JavaScript", "Java"],
-    correctAnswer: "JavaScript",
-    marks: 1
-  },
-  {
-    qid: 6,
-    question: "In civil engineering, the standard unit of stress is:",
-    options: ["Pascal", "Newton", "Joule", "Watt"],
-    correctAnswer: "Pascal",
-    marks: 1
-  },
-  {
-    qid: 7,
-    question: "Which of the following is a loop structure in programming?",
-    options: ["if", "switch", "for", "try"],
-    correctAnswer: "for",
-    marks: 1
-  },
-  {
-    qid: 8,
-    question: "Which material is commonly used for electrical wiring?",
-    options: ["Aluminum", "Copper", "Iron", "Steel"],
-    correctAnswer: "Copper",
-    marks: 1
-  },
-  {
-    qid: 9,
-    question: "Which of the following is a thermoplastic polymer?",
-    options: ["PVC", "Bakelite", "Phenol-formaldehyde", "Epoxy resin"],
-    correctAnswer: "PVC",
-    marks: 1
-  },
-  {
-    qid: 10,
-    question: "Which database is non-relational and uses a document-oriented structure?",
-    options: ["MySQL", "MongoDB", "Oracle", "PostgreSQL"],
-    correctAnswer: "MongoDB",
-    marks: 1
-  }
-,
+  "courseId": 53,
+  "title": "Dr. B. R. Ambedkar Punyatithi Quiz",
+  "totalMarks": 30,
+  "description": "A tribute quiz to Dr. B. R. Ambedkar featuring 30 important questions covering his life, education, contributions, constitution drafting and social reforms.",
+  "questions": [
     {
-      qid: 11,
-      question: "Which one of the following is NOT a type of Coupled Oscillator?",
-      options: ["Electrical", "Mechanical", "Magnetic", "Nuclear"],
-      correctAnswer: "Nuclear",
-      marks: 1
+      "qid": 1,
+      "question": "Dr. B. R. Ambedkar is popularly known as the:",
+      "options": ["Father of Indian Economy", "Father of Indian Constitution", "Father of Indian Judiciary", "Father of Indian Education"],
+      "correctAnswer": "Father of Indian Constitution",
+      "marks": 1
     },
     {
-      qid: 12,
-      question: "The unit of electrical power is:",
-      options: ["Joule", "Watt", "Volt", "Coulomb"],
-      correctAnswer: "Watt",
-      marks: 1
+      "qid": 2,
+      "question": "Dr. Ambedkar was born on:",
+      "options": ["14 April 1891", "15 August 1891", "26 January 1889", "2 October 1890"],
+      "correctAnswer": "14 April 1891",
+      "marks": 1
     },
     {
-      qid: 13,
-      question: "In IPv6, how many bits are used for the address?",
-      options: ["32", "64", "128", "256"],
-      correctAnswer: "128",
-      marks: 1
+      "qid": 3,
+      "question": "Dr. Ambedkar's birthplace is:",
+      "options": ["Nagpur", "Mhow", "Kolhapur", "Pune"],
+      "correctAnswer": "Mhow",
+      "marks": 1
     },
     {
-      qid: 14,
-      question: "The frequency of Indian power supply is:",
-      options: ["50 Hz", "60 Hz", "100 Hz", "120 Hz"],
-      correctAnswer: "50 Hz",
-      marks: 1
+      "qid": 4,
+      "question": "Which caste did Dr. Ambedkar belong to?",
+      "options": ["Mahar", "Brahmin", "Rajput", "Kunbi"],
+      "correctAnswer": "Mahar",
+      "marks": 1
     },
     {
-      qid: 15,
-      question: "Which of these is a primary memory?",
-      options: ["Hard disk", "RAM", "Pen drive", "DVD"],
-      correctAnswer: "RAM",
-      marks: 1
+      "qid": 5,
+      "question": "Who was the Chairman of the Drafting Committee of the Indian Constitution?",
+      "options": ["Jawaharlal Nehru", "Dr. Rajendra Prasad", "Dr. B. R. Ambedkar", "Sardar Patel"],
+      "correctAnswer": "Dr. B. R. Ambedkar",
+      "marks": 1
     },
     {
-      qid: 16,
-      question: "Which language is called the 'mother of all programming languages'?",
-      options: ["Python", "C", "Java", "Assembly"],
-      correctAnswer: "C",
-      marks: 1
+      "qid": 6,
+      "question": "Dr. Ambedkar obtained his Ph.D. from which university?",
+      "options": ["Oxford University", "Columbia University", "Harvard University", "Cambridge University"],
+      "correctAnswer": "Columbia University",
+      "marks": 1
     },
     {
-      qid: 17,
-      question: "Which protocol is used for web browsing?",
-      options: ["FTP", "SMTP", "HTTP", "SNMP"],
-      correctAnswer: "HTTP",
-      marks: 1
+      "qid": 7,
+      "question": "Which book was written by Dr. Ambedkar?",
+      "options": ["Discovery of India", "Annihilation of Caste", "Hind Swaraj", "My Experiments with Truth"],
+      "correctAnswer": "Annihilation of Caste",
+      "marks": 1
     },
     {
-      qid: 18,
-      question: "The father of modern computer science is:",
-      options: ["Bill Gates", "Charles Babbage", "Alan Turing", "John von Neumann"],
-      correctAnswer: "Alan Turing",
-      marks: 1
+      "qid": 8,
+      "question": "Ambedkar was the first Law Minister of:",
+      "options": ["Independent India", "British India", "Bombay Presidency", "Central Provinces"],
+      "correctAnswer": "Independent India",
+      "marks": 1
     },
     {
-      qid: 19,
-      question: "Microprocessor speed is measured in:",
-      options: ["Bytes", "Hertz", "Bits", "Flops"],
-      correctAnswer: "Hertz",
-      marks: 1
+      "qid": 9,
+      "question": "In which year did Dr. Ambedkar embrace Buddhism?",
+      "options": ["1956", "1950", "1945", "1935"],
+      "correctAnswer": "1956",
+      "marks": 1
     },
     {
-      qid: 20,
-      question: "CAD stands for:",
-      options: ["Computer Aided Drawing", "Computer Aided Design", "Common Advanced Design", "Control and Drafting"],
-      correctAnswer: "Computer Aided Design",
-      marks: 1
+      "qid": 10,
+      "question": "Where did Dr. Ambedkar convert to Buddhism?",
+      "options": ["Nagpur", "Delhi", "Mumbai", "Pune"],
+      "correctAnswer": "Nagpur",
+      "marks": 1
     },
     {
-      qid: 21,
-      question: "The chemical symbol of Sodium is:",
-      options: ["So", "Na", "S", "Sn"],
-      correctAnswer: "Na",
-      marks: 1
+      "qid": 11,
+      "question": "Which event is associated with the famous Mahad Satyagraha led by Dr. Ambedkar?",
+      "options": ["Temple Entry", "Water rights", "Caste reforms", "Voting rights"],
+      "correctAnswer": "Water rights",
+      "marks": 1
     },
     {
-      qid: 22,
-      question: "Who proposed the theory of relativity?",
-      options: ["Isaac Newton", "Albert Einstein", "Galileo Galilei", "Niels Bohr"],
-      correctAnswer: "Albert Einstein",
-      marks: 1
+      "qid": 12,
+      "question": "Dr. Ambedkar strongly campaigned against:",
+      "options": ["British rule", "Caste discrimination", "Industrialization", "Foreign education"],
+      "correctAnswer": "Caste discrimination",
+      "marks": 1
     },
     {
-      qid: 23,
-      question: "In computer networks, IP stands for:",
-      options: ["Internal Protocol", "Internet Protocol", "Input Process", "Instant Program"],
-      correctAnswer: "Internet Protocol",
-      marks: 1
+      "qid": 13,
+      "question": "Dr. Ambedkar was also known by which title?",
+      "options": ["Lokmanya", "Babasaheb", "Netaji", "Mahamana"],
+      "correctAnswer": "Babasaheb",
+      "marks": 1
     },
     {
-      qid: 24,
-      question: "Which company developed the Java programming language?",
-      options: ["Microsoft", "Sun Microsystems", "IBM", "Oracle"],
-      correctAnswer: "Sun Microsystems",
-      marks: 1
+      "qid": 14,
+      "question": "Which year is observed as the death anniversary (Punyatithi) of Dr. Ambedkar?",
+      "options": ["6 December 1956", "14 April 1957", "6 June 1956", "2 October 1956"],
+      "correctAnswer": "6 December 1956",
+      "marks": 1
     },
     {
-      qid: 25,
-      question: "Which of the following is a non-volatile memory?",
-      options: ["RAM", "Cache", "ROM", "Register"],
-      correctAnswer: "ROM",
-      marks: 1
+      "qid": 15,
+      "question": "Dr. Ambedkar’s famous slogan was:",
+      "options": ["Vande Mataram", "Jai Hind", "Educate, Agitate, Organize", "India First"],
+      "correctAnswer": "Educate, Agitate, Organize",
+      "marks": 1
     },
     {
-      qid: 26,
-      question: "What does URL stand for?",
-      options: ["Universal Reference Link", "Uniform Resource Locator", "Unified Resource Link", "User Reference Locator"],
-      correctAnswer: "Uniform Resource Locator",
-      marks: 1
+      "qid": 16,
+      "question": "Which community’s upliftment was Ambedkar primarily associated with?",
+      "options": ["Farmers", "Adivasis", "Dalits", "Minorities"],
+      "correctAnswer": "Dalits",
+      "marks": 1
     },
     {
-      qid: 27,
-      question: "Which of the following is an example of open-source software?",
-      options: ["MS Office", "Adobe Photoshop", "Linux", "CorelDraw"],
-      correctAnswer: "Linux",
-      marks: 1
+      "qid": 17,
+      "question": "Which committee did Ambedkar play a leading role in?",
+      "options": ["Finance Committee", "Drafting Committee", "Union Powers Committee", "Advisory Committee"],
+      "correctAnswer": "Drafting Committee",
+      "marks": 1
     },
     {
-      qid: 28,
-      question: "A computer virus is a type of:",
-      options: ["Software", "Hardware", "Peripheral", "Database"],
-      correctAnswer: "Software",
-      marks: 1
+      "qid": 18,
+      "question": "Which scholarship scheme is named after Dr. Ambedkar?",
+      "options": ["National Talent Search", "Post Matric Scholarship", "National Overseas Scholarship", "Ambedkar Jayanthi Scholarship"],
+      "correctAnswer": "National Overseas Scholarship",
+      "marks": 1
     },
     {
-      qid: 29,
-      question: "The fastest type of memory in a computer is:",
-      options: ["RAM", "Cache", "Hard disk", "ROM"],
-      correctAnswer: "Cache",
-      marks: 1
+      "qid": 19,
+      "question": "Which of the following is written by Dr. Ambedkar?",
+      "options": ["Who Were the Shudras?", "My India", "India Wins Freedom", "Arthashastra"],
+      "correctAnswer": "Who Were the Shudras?",
+      "marks": 1
     },
     {
-      qid: 30,
-      question: "World Environment Day is celebrated on:",
-      options: ["22 April", "5 June", "8 June", "16 September"],
-      correctAnswer: "5 June",
-      marks: 1
+      "qid": 20,
+      "question": "Dr. Ambedkar resigned as Law Minister mainly due to differences over:",
+      "options": ["Finance Bill", "Hindu Code Bill", "Constitutional Amendments", "Foreign Policy"],
+      "correctAnswer": "Hindu Code Bill",
+      "marks": 1
     },
     {
-      qid: 31,
-      question: "Who is known as the father of the C programming language?",
-      options: ["James Gosling", "Bjarne Stroustrup", "Dennis Ritchie", "Tim Berners-Lee"],
-      correctAnswer: "Dennis Ritchie",
-      marks: 1
+      "qid": 21,
+      "question": "Which city houses the Chaitya Bhoomi memorial dedicated to Dr. Ambedkar?",
+      "options": ["Pune", "Nagpur", "Delhi", "Mumbai"],
+      "correctAnswer": "Mumbai",
+      "marks": 1
     },
     {
-      qid: 32,
-      question: "International Yoga Day was first celebrated in 2015 and is observed on:",
-      options: ["21 May", "21 June", "1 July", "15 August"],
-      correctAnswer: "21 June",
-      marks: 1
+      "qid": 22,
+      "question": "Ambedkar earned a D.Sc. degree from which institution?",
+      "options": ["London School of Economics", "Harvard", "Columbia University", "Cambridge"],
+      "correctAnswer": "London School of Economics",
+      "marks": 1
     },
     {
-      qid: 33,
-      question: "National Science Day (India) is celebrated on:",
-      options: ["15 January", "28 February", "14 March", "5 April"],
-      correctAnswer: "28 February",
-      marks: 1
+      "qid": 23,
+      "question": "Which political party was formed by Dr. Ambedkar?",
+      "options": ["Congress", "Independence League", "Republican Party of India", "Justice Party"],
+      "correctAnswer": "Republican Party of India",
+      "marks": 1
     },
     {
-      qid: 34,
-      question: "Which company developed the first microprocessor in 1971?",
-      options: ["AMD", "IBM", "Intel", "Motorola"],
-      correctAnswer: "Intel",
-      marks: 1
+      "qid": 24,
+      "question": "Ambedkar led which movement for Dalit temple entry?",
+      "options": ["Vaikom Satyagraha", "Temple Entry Proclamation", "Kalaram Temple Satyagraha", "Poona Pact Movement"],
+      "correctAnswer": "Kalaram Temple Satyagraha",
+      "marks": 1
     },
     {
-      qid: 35,
-      question: "World Literacy Day is observed every year on:",
-      options: ["8 September", "12 September", "5 October", "18 November"],
-      correctAnswer: "8 September",
-      marks: 1
+      "qid": 25,
+      "question": "Which pact involved Ambedkar and Gandhi in 1932?",
+      "options": ["Lucknow Pact", "Poona Pact", "Delhi Pact", "Nagpur Pact"],
+      "correctAnswer": "Poona Pact",
+      "marks": 1
     },
     {
-      qid: 36,
-      question: "Which motor is used in ceiling fans?",
-      options: ["DC Motor", "Synchronous Motor", "Single-phase Induction Motor", "Stepper Motor"],
-      correctAnswer: "Single-phase Induction Motor",
-      marks: 1
+      "qid": 26,
+      "question": "Where did Dr. Ambedkar study law?",
+      "options": ["Bombay University", "LSE", "Columbia University", "Gray’s Inn, London"],
+      "correctAnswer": "Gray’s Inn, London",
+      "marks": 1
     },
     {
-      qid: 37,
-      question: "The unit of electrical energy is:",
-      options: ["Watt", "Watt-hour", "Joule/second", "Volt-ampere"],
-      correctAnswer: "Watt-hour",
-      marks: 1
+      "qid": 27,
+      "question": "Dr. Ambedkar’s father served in which force?",
+      "options": ["Police", "British Army", "Railways", "Postal Department"],
+      "correctAnswer": "British Army",
+      "marks": 1
     },
     {
-      qid: 38,
-      question: "CDMA stands for:",
-      options: ["Code Division Multiple Access", "Channel Division Multiple Access", "Common Division Multiple Access", "None"],
-      correctAnswer: "Code Division Multiple Access",
-      marks: 1
+      "qid": 28,
+      "question": "Which religion did Ambedkar adopt?",
+      "options": ["Islam", "Christianity", "Buddhism", "Sikhism"],
+      "correctAnswer": "Buddhism",
+      "marks": 1
     },
     {
-      qid: 39,
-      question: "Which logic gate is universal?",
-      options: ["AND", "OR", "NAND", "XOR"],
-      correctAnswer: "NAND",
-      marks: 1
+      "qid": 29,
+      "question": "Which UNESCO-recognized title was given to Ambedkar for his contribution?",
+      "options": ["Champion of Human Rights", "World Social Reformer", "Greatest Law Minister", "Father of Equality"],
+      "correctAnswer": "Champion of Human Rights",
+      "marks": 1
     },
     {
-      qid: 40,
-      question: "Gas absorption is based on:",
-      options: ["Solubility", "Density", "Viscosity", "Conductivity"],
-      correctAnswer: "Solubility",
-      marks: 1
-    },
-    {
-      qid: 41,
-      question: "Most common drying method in chemical industry:",
-      options: ["Spray drying", "Freeze drying", "Rotary drying", "Sun drying"],
-      correctAnswer: "Spray drying",
-      marks: 1
-    },
-    {
-      qid: 42,
-      question: "Probability of getting head in a fair coin toss is:",
-      options: ["0", "0.25", "0.5", "1"],
-      correctAnswer: "0.5",
-      marks: 1
-    },
-    {
-      qid: 43,
-      question: "If A is invertible, then A⁻¹ exists when:",
-      options: ["det(A) = 0", "det(A) ≠ 0", "det(A) = 1", "None"],
-      correctAnswer: "det(A) ≠ 0",
-      marks: 1
-    },
-    {
-      qid: 44,
-      question: "Limit of (sinx)/x as x → 0 is:",
-      options: ["0", "1", "∞", "-1"],
-      correctAnswer: "1",
-      marks: 1
-    },
-    {
-      qid: 45,
-      question: "Eigenvalues are associated with:",
-      options: ["Matrices", "Determinants", "Limits", "Series"],
-      correctAnswer: "Matrices",
-      marks: 1
-    },
-    {
-      qid: 46,
-      question: "Derivative of sin(x) is:",
-      options: ["cos(x)", "–cos(x)", "–sin(x)", "tan(x)"],
-      correctAnswer: "cos(x)",
-      marks: 1
-    },
-    {
-      qid: 47,
-      question: "Light year is a unit of:",
-      options: ["Time", "Distance", "Speed", "Energy"],
-      correctAnswer: "Distance",
-      marks: 1
-    },
-    {
-      qid: 48,
-      question: "Inertia depends on:",
-      options: ["Mass", "Velocity", "Acceleration", "Momentum"],
-      correctAnswer: "Mass",
-      marks: 1
-    },
-    {
-      qid: 49,
-      question: "Which company created the AI model ChatGPT?",
-      options: ["Google", "Meta", "OpenAI", "Microsoft"],
-      correctAnswer: "OpenAI",
-      marks: 1
-    },
-    {
-      qid: 50,
-      question: "Atomic number represents number of:",
-      options: ["Protons", "Neutrons", "Electrons", "Both a & c"],
-      correctAnswer: "Protons",
-      marks: 1
-    },
-    {
-      qid: 51,
-      question: "The device used to convert mechanical energy into electrical energy is:",
-      options: ["Motor", "Generator", "Transformer", "Battery"],
-      correctAnswer: "Generator",
-      marks: 1
-    },
-    {
-      qid: 52,
-      question: "The device that stores energy in the form of an electric field is:",
-      options: ["Inductor", "Capacitor", "Resistor", "Transformer"],
-      correctAnswer: "Capacitor",
-      marks: 1
-    },
-    {
-      qid: 53,
-      question: "Which acid is present in vinegar?",
-      options: ["Citric acid", "Tartaric acid", "Acetic acid", "Oxalic acid"],
-      correctAnswer: "Acetic acid",
-      marks: 1
-    },
-    {
-      qid: 54,
-      question: "The molecular formula of Glucose is:",
-      options: ["C2H5OH", "C6H12O6", "C12H22O11", "CH3COOH"],
-      correctAnswer: "C6H12O6",
-      marks: 1
-    },
-    {
-      qid: 55,
-      question: "What is the name of the supercomputer developed by India?",
-      options: ["Vikas", "Agni", "PARAM", "Aryabhata"],
-      correctAnswer: "PARAM",
-      marks: 1
-    },
-    {
-      qid: 56,
-      question: "The father of Artificial Intelligence is:",
-      options: ["Charles Babbage", "John McCarthy", "Alan Turing", "Marvin Minsky"],
-      correctAnswer: "John McCarthy",
-      marks: 1
-    },
-    {
-      qid: 57,
-      question: "Which of the following is a branch of AI?",
-      options: ["Robotics", "Civil Engineering", "Accounting", "Thermodynamics"],
-      correctAnswer: "Robotics",
-      marks: 1
-    },
-    {
-      qid: 58,
-      question: "The Turing Test is used to check:",
-      options: ["Machine speed", "Machine intelligence", "Memory size", "Power consumption"],
-      correctAnswer: "Machine intelligence",
-      marks: 1
-    },
-    {
-      qid: 59,
-      question: "Which of the following is an example of AI in daily life?",
-      options: ["Washing machine", "Google Maps route suggestions", "Typewriter", "Calculator"],
-      correctAnswer: "Google Maps route suggestions",
-      marks: 1
-    },
-    {
-      qid: 60,
-      question: "ASCII stands for:",
-      options: ["American Standard Code for Information Interchange", "Advanced System Code for International Internet", "Algorithm Standard Code for Integrated Instructions", "Automatic Standard Communication in Internet"],
-      correctAnswer: "American Standard Code for Information Interchange",
-      marks: 1
+      "qid": 30,
+      "question": "In which year was the Dr. Ambedkar International Centre in Delhi inaugurated?",
+      "options": ["2015", "2017", "2019", "2020"],
+      "correctAnswer": "2017",
+      "marks": 1
     }
   ]
-},
+}
+
+
+,
+
 
   
 
+
 {
-  courseId: 36,
-  title: "Technical Quiz Round 2",
-  totalMarks: 20,
-  description: "Celebrate Engineers Day with this quiz – 20 questions, 5 minutes.",
-  totalQuestions: 20,
+  courseId: 50,
+  title: "National Olympiad 2025 - PCM + CS + GA",
+  totalMarks: 50,
+  description: "Comprehensive National Olympiad covering Physics, Chemistry, Mathematics, Computer Science, and General Awareness for 12th+ students. 50 questions, 1 mark each.",
   questions: [
     {
       qid: 1,
-      question: "Who invented the World Wide Web?",
-      options: ["Alan Turing", "Tim Berners-Lee", "Bill Gates", "Steve Jobs"],
-      correctAnswer: "Tim Berners-Lee",
+      question: "What is the SI unit of electric potential?",
+      options: ["Ampere", "Volt", "Ohm", "Watt"],
+      correctAnswer: "Volt",
       marks: 1
     },
     {
       qid: 2,
-      question: "If a system shows 404 error, what does it mean?",
-      options: ["Page found", "Server busy", "Page not found", "Access denied"],
-      correctAnswer: "Page not found",
+      question: "The speed of light in vacuum is approximately?",
+      options: ["3 × 10^8 m/s", "3 × 10^9 m/s", "3 × 10^7 m/s", "3 × 10^6 m/s"],
+      correctAnswer: "3 × 10^8 m/s",
       marks: 1
     },
     {
       qid: 3,
-      question: "Which law gives the direction of induced current?",
-      options: ["Lenz’s Law", "Faraday’s Law", "Ampere’s Law", "Ohm’s Law"],
-      correctAnswer: "Lenz’s Law",
+      question: "Which law states F = ma?",
+      options: ["Law of Universal Gravitation", "Newton's Second Law", "Ohm's Law", "Law of Conservation"],
+      correctAnswer: "Newton's Second Law",
       marks: 1
     },
     {
       qid: 4,
-      question: "Which company created Windows OS?",
-      options: ["Google", "Microsoft", "Apple", "IBM"],
-      correctAnswer: "Microsoft",
+      question: "The angle of incidence equals the angle of reflection is stated by?",
+      options: ["Snell's Law", "Law of Reflection", "Brewster's Law", "Lambert's Law"],
+      correctAnswer: "Law of Reflection",
       marks: 1
     },
     {
       qid: 5,
-      question: "Which material has zero resistivity at 0 K?",
-      options: ["Conductor", "Insulator", "Superconductor", "Semiconductor"],
-      correctAnswer: "Superconductor",
+      question: "What is the focal length of a plane mirror?",
+      options: ["Zero", "Infinity", "1 meter", "Equal to its radius"],
+      correctAnswer: "Infinity",
       marks: 1
     },
     {
       qid: 6,
-      question: "Which element is used in light-emitting diodes?",
-      options: ["Silicon", "Germanium", "Gallium", "Copper"],
-      correctAnswer: "Gallium",
+      question: "Which of the following is NOT a vector quantity?",
+      options: ["Displacement", "Velocity", "Acceleration", "Speed"],
+      correctAnswer: "Speed",
       marks: 1
     },
     {
       qid: 7,
-      question: "Which law explains rocket propulsion?",
-      options: ["Newton’s Third Law", "Newton’s First Law", "Law of Gravitation", "Archimedes’ Principle"],
-      correctAnswer: "Newton’s Third Law",
+      question: "The SI unit of frequency is?",
+      options: ["Hz (Hertz)", "m/s", "rad/s", "Joule"],
+      correctAnswer: "Hz (Hertz)",
       marks: 1
     },
     {
       qid: 8,
-      question: "What is the full form of SQL?",
-      options: ["Standard Query Language", "Structured Query Language", "System Query Language", "Secure Query Language"],
-      correctAnswer: "Structured Query Language",
+      question: "Which element has atomic number 6?",
+      options: ["Nitrogen", "Carbon", "Oxygen", "Boron"],
+      correctAnswer: "Carbon",
       marks: 1
     },
     {
       qid: 9,
-      question: "Which is used to measure temperature very accurately?",
-      options: ["Thermocouple", "Thermometer", "Barometer", "Ammeter"],
-      correctAnswer: "Thermocouple",
+      question: "What is the pH of a neutral solution?",
+      options: ["0", "7", "14", "1"],
+      correctAnswer: "7",
       marks: 1
     },
     {
       qid: 10,
-      question: "Which element is used in nuclear reactors as fuel?",
-      options: ["Uranium", "Thorium", "Plutonium", "All of these"],
-      correctAnswer: "All of these",
+      question: "Which is the most electronegative element?",
+      options: ["Oxygen", "Chlorine", "Fluorine", "Nitrogen"],
+      correctAnswer: "Fluorine",
       marks: 1
     },
     {
       qid: 11,
-      question: "Which element has the highest electrical conductivity?",
-      options: ["Silver", "Copper", "Gold", "Aluminium"],
-      correctAnswer: "Silver",
+      question: "The process of conversion of liquid to gas is called?",
+      options: ["Condensation", "Evaporation", "Sublimation", "Freezing"],
+      correctAnswer: "Evaporation",
       marks: 1
     },
     {
       qid: 12,
-      question: "Acceleration due to gravity is max at:",
-      options: ["Equator", "Poles", "Tropics", "Centre of Earth"],
-      correctAnswer: "Poles",
+      question: "Which gas is used in photosynthesis?",
+      options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+      correctAnswer: "Carbon Dioxide",
       marks: 1
     },
     {
       qid: 13,
-      question: "The first generation of computers used:",
-      options: ["Vacuum tubes", "Transistors", "Integrated circuits", "Microprocessors"],
-      correctAnswer: "Vacuum tubes",
+      question: "What is the valency of hydrogen?",
+      options: ["2", "3", "1", "4"],
+      correctAnswer: "1",
       marks: 1
     },
     {
       qid: 14,
-      question: "Which gas is used in welding?",
-      options: ["Oxygen", "Acetylene", "Nitrogen", "Carbon dioxide"],
-      correctAnswer: "Acetylene",
+      question: "The molecular formula of glucose is?",
+      options: ["C6H12O6", "C5H10O5", "C6H10O5", "C12H22O11"],
+      correctAnswer: "C6H12O6",
       marks: 1
     },
     {
       qid: 15,
-      question: "Which of these is a lossless compression format?",
-      options: ["JPEG", "MP3", "PNG", "MP4"],
-      correctAnswer: "PNG",
+      question: "Which acid is present in lemon juice?",
+      options: ["Acetic Acid", "Citric Acid", "Malic Acid", "Tartaric Acid"],
+      correctAnswer: "Citric Acid",
       marks: 1
     },
     {
       qid: 16,
-      question: "Soft iron is used in transformer cores because:",
-      options: ["High resistance", "Low hysteresis", "Lightweight", "Cheap"],
-      correctAnswer: "Low hysteresis",
+      question: "What is the derivative of x² with respect to x?",
+      options: ["2x", "x", "2x²", "x²"],
+      correctAnswer: "2x",
       marks: 1
     },
     {
       qid: 17,
-      question: "Which of these is a passive component?",
-      options: ["Diode", "Transistor", "Capacitor", "SCR"],
-      correctAnswer: "Capacitor",
+      question: "The value of sin(90°) is?",
+      options: ["0", "1", "-1", "Undefined"],
+      correctAnswer: "1",
       marks: 1
     },
     {
       qid: 18,
-      question: "Which file extension indicates a compressed file?",
-      options: [".zip", ".exe", ".docx", ".html"],
-      correctAnswer: ".zip",
+      question: "What is the sum of interior angles of a pentagon?",
+      options: ["360°", "540°", "720°", "900°"],
+      correctAnswer: "540°",
       marks: 1
     },
     {
       qid: 19,
-      question: "Acceleration due to gravity is max at:",
-      options: ["Equator", "Poles", "Tropics", "Centre of Earth"],
-      correctAnswer: "Poles",
+      question: "The value of log₁₀(100) is?",
+      options: ["1", "2", "10", "100"],
+      correctAnswer: "2",
       marks: 1
     },
     {
       qid: 20,
-      question: "Which type of motor is used in ceiling fans?",
-      options: ["DC series", "Synchronous", "Induction", "Stepper"],
-      correctAnswer: "Induction",
+      question: "If x² - 5x + 6 = 0, what are the roots?",
+      options: ["2, 3", "1, 6", "2, 4", "3, 4"],
+      correctAnswer: "2, 3",
+      marks: 1
+    },
+    {
+      qid: 21,
+      question: "The limit of (x² - 1)/(x - 1) as x approaches 1 is?",
+      options: ["0", "1", "2", "Undefined"],
+      correctAnswer: "2",
+      marks: 1
+    },
+    {
+      qid: 22,
+      question: "What is the range of sine function?",
+      options: ["[0, 1]", "[-1, 1]", "[0, ∞)", "(-∞, ∞)"],
+      correctAnswer: "[-1, 1]",
+      marks: 1
+    },
+    {
+      qid: 23,
+      question: "The equation of a line with slope m and y-intercept c is?",
+      options: ["y = mx", "y = m + c", "y = mx + c", "x = my + c"],
+      correctAnswer: "y = mx + c",
+      marks: 1
+    },
+    {
+      qid: 24,
+      question: "What is the unit of measurement for angles in calculus?",
+      options: ["Degrees", "Radians", "Gradians", "Minutes"],
+      correctAnswer: "Radians",
+      marks: 1
+    },
+    {
+      qid: 25,
+      question: "Which programming language is known for web development?",
+      options: ["Python", "C++", "JavaScript", "Assembly"],
+      correctAnswer: "JavaScript",
+      marks: 1
+    },
+    {
+      qid: 26,
+      question: "What is the time complexity of binary search?",
+      options: ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+      correctAnswer: "O(log n)",
+      marks: 1
+    },
+    {
+      qid: 27,
+      question: "Which data structure uses LIFO (Last In First Out)?",
+      options: ["Queue", "Stack", "Array", "Linked List"],
+      correctAnswer: "Stack",
+      marks: 1
+    },
+    {
+      qid: 28,
+      question: "What is the full form of SQL?",
+      options: ["Structured Query Language", "System Query Language", "Standard Query Logic", "Sequential Query Logic"],
+      correctAnswer: "Structured Query Language",
+      marks: 1
+    },
+    {
+      qid: 29,
+      question: "Which of the following is a NoSQL database?",
+      options: ["MySQL", "PostgreSQL", "MongoDB", "Oracle"],
+      correctAnswer: "MongoDB",
+      marks: 1
+    },
+    {
+      qid: 30,
+      question: "What does OOP stand for?",
+      options: ["Object Oriented Programming", "Object Organization Platform", "Optimized Operation Process", "Online Operating Protocol"],
+      correctAnswer: "Object Oriented Programming",
+      marks: 1
+    },
+    {
+      qid: 31,
+      question: "Which protocol is used for secure web communication?",
+      options: ["HTTP", "HTTPS", "FTP", "SMTP"],
+      correctAnswer: "HTTPS",
+      marks: 1
+    },
+    {
+      qid: 32,
+      question: "What is an API?",
+      options: ["Application Programming Interface", "Advanced Programming Integration", "Application Process Integration", "Automated Programming Interface"],
+      correctAnswer: "Application Programming Interface",
+      marks: 1
+    },
+    {
+      qid: 33,
+      question: "Which sorting algorithm has the best average case time complexity?",
+      options: ["Bubble Sort", "Quick Sort", "Selection Sort", "Insertion Sort"],
+      correctAnswer: "Quick Sort",
+      marks: 1
+    },
+    {
+      qid: 34,
+      question: "What is the purpose of a firewall in cybersecurity?",
+      options: ["Encrypt data", "Monitor and filter network traffic", "Recover deleted files", "Increase internet speed"],
+      correctAnswer: "Monitor and filter network traffic",
+      marks: 1
+    },
+    {
+      qid: 35,
+      question: "Who is the current Prime Minister of India (as of 2025)?",
+      options: ["Manmohan Singh", "Rahul Gandhi", "Narendra Modi", "Arvind Kejriwal"],
+      correctAnswer: "Narendra Modi",
+      marks: 1
+    },
+    {
+      qid: 36,
+      question: "India's independence day is celebrated on?",
+      options: ["26th January", "15th August", "2nd October", "26th November"],
+      correctAnswer: "15th August",
+      marks: 1
+    },
+    {
+      qid: 37,
+      question: "How many states does India have?",
+      options: ["28", "29", "30", "31"],
+      correctAnswer: "28",
+      marks: 1
+    },
+    {
+      qid: 38,
+      question: "Which is the capital of India?",
+      options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
+      correctAnswer: "New Delhi",
+      marks: 1
+    },
+    {
+      qid: 39,
+      question: "Who was the first President of India?",
+      options: ["Dr. Rajendra Prasad", "Dr. Sarvepalli Radhakrishnan", "Lal Bahadur Shastri", "Indira Gandhi"],
+      correctAnswer: "Dr. Rajendra Prasad",
+      marks: 1
+    },
+    {
+      qid: 40,
+      question: "The Indian Constitution was adopted on?",
+      options: ["26th January 1950", "15th August 1947", "2nd October 1869", "26th November 1949"],
+      correctAnswer: "26th November 1949",
+      marks: 1
+    },
+    {
+      qid: 41,
+      question: "Who wrote the Indian Constitution?",
+      options: ["Jawaharlal Nehru", "Dr. B.R. Ambedkar", "Sardar Vallabhbhai Patel", "Mahatma Gandhi"],
+      correctAnswer: "Dr. B.R. Ambedkar",
+      marks: 1
+    },
+    {
+      qid: 42,
+      question: "Which is the largest planet in our solar system?",
+      options: ["Saturn", "Jupiter", "Neptune", "Uranus"],
+      correctAnswer: "Jupiter",
+      marks: 1
+    },
+    {
+      qid: 43,
+      question: "How many bones are there in the human body?",
+      options: ["186", "206", "226", "246"],
+      correctAnswer: "206",
+      marks: 1
+    },
+    {
+      qid: 44,
+      question: "Which organ pumps blood in the human body?",
+      options: ["Lungs", "Brain", "Heart", "Liver"],
+      correctAnswer: "Heart",
+      marks: 1
+    },
+    {
+      qid: 45,
+      question: "What is the chemical formula of salt?",
+      options: ["NaCl", "KCl", "CaCl2", "MgCl2"],
+      correctAnswer: "NaCl",
+      marks: 1
+    },
+    {
+      qid: 46,
+      question: "Which gas do plants absorb from the atmosphere?",
+      options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+      correctAnswer: "Carbon Dioxide",
+      marks: 1
+    },
+    {
+      qid: 47,
+      question: "Who invented the telephone?",
+      options: ["Thomas Edison", "Alexander Graham Bell", "Nikola Tesla", "Marie Curie"],
+      correctAnswer: "Alexander Graham Bell",
+      marks: 1
+    },
+    {
+      qid: 48,
+      question: "Which country hosted the 2020 Olympics?",
+      options: ["China", "Japan", "France", "Brazil"],
+      correctAnswer: "Japan",
+      marks: 1
+    },
+    {
+      qid: 49,
+      question: "What is the smallest unit of life?",
+      options: ["Atom", "Molecule", "Cell", "Organ"],
+      correctAnswer: "Cell",
+      marks: 1
+    },
+    {
+      qid: 50,
+      question: "Which Nobel Prize is awarded for contribution to Physics?",
+      options: ["Nobel Prize in Physiology", "Nobel Prize in Physics", "Fields Medal", "Turing Award"],
+      correctAnswer: "Nobel Prize in Physics",
       marks: 1
     }
   ]
-},
-
+}
+,
   
 {
   courseId: 11,

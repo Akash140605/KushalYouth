@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { FaStar } from "react-icons/fa";
+import { LuSearch } from "react-icons/lu";
 import Navbar from "../Shared/Navbar";
 import Footer from "../Shared/Footer";
 import { useNavigate } from "react-router-dom";
@@ -314,88 +315,182 @@ const randomCourses = [
   },
 ];
 
-
 const CoursesPage = () => {
   const [search, setSearch] = useState("");
+  const [activeCategory, setActiveCategory] = useState("All");
   const navigate = useNavigate();
+
+  const categories = useMemo(
+    () => ["All", ...Array.from(new Set(randomCourses.map((c) => c.category)))],
+    []
+  );
+
+  const filteredCourses = useMemo(
+    () =>
+      randomCourses.filter((course) => {
+        const matchSearch =
+          (course.title + course.instructor + course.category)
+            .toLowerCase()
+            .includes(search.toLowerCase());
+        const matchCat =
+          activeCategory === "All" || course.category === activeCategory;
+        return matchSearch && matchCat;
+      }),
+    [search, activeCategory]
+  );
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
-      {/* Navbar */}
+    <div className="min-h-screen bg-slate-950 text-white flex flex-col relative overflow-hidden">
+      {/* BG blobs */}
+      <div className="pointer-events-none fixed inset-0 -z-10">
+        <div className="absolute -top-40 -left-32 h-72 w-72 bg-emerald-500/25 blur-3xl rounded-full" />
+        <div className="absolute top-32 -right-32 h-72 w-72 bg-sky-500/25 blur-3xl rounded-full" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-64 w-[28rem] bg-indigo-500/20 blur-3xl rounded-full" />
+      </div>
+
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative text-center py-16 sm:py-20 px-4 overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, scale: 1.05 }}
-          transition={{ duration: 1 }}
-          className="absolute inset-0 bg-gradient-to-r from-blue-200 via-purple-200 to-blue-300 opacity-70 animate-pulse"
-        />
-        <motion.h2
-          initial={{ opacity: 0, y: -40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative text-3xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-purple-600"
-        >
-          Explore Courses
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="mt-4 text-base sm:text-lg text-gray-700 max-w-2xl mx-auto px-2"
-        >
-          Upgrade your skills with curated courses across multiple domains. Learn
-          from top instructors and boost your career.
-        </motion.p>
-      </section>
-
-      {/* Course Cards */}
-      <section className="px-4 sm:px-8 py-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
-        {randomCourses
-          .filter((course) =>
-            course.title.toLowerCase().includes(search.toLowerCase())
-          )
-          .map((course, index) => (
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="border-b border-slate-800">
+          <div className="w-full px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
             <motion.div
-              key={course.id}
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.2, duration: 0.6 }}
-              className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl border border-gray-100 transition flex flex-col"
-              whileHover={{ scale: 1.03 }}
+              transition={{ duration: 0.7 }}
+              className="max-w-4xl mx-auto text-center"
             >
+              <p className="text-xs sm:text-sm uppercase tracking-[0.3em] text-emerald-400/80 mb-2">
+                Kushal Youth · Courses
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-emerald-400 via-sky-400 to-cyan-300 bg-clip-text text-transparent">
+                Explore Skill‑Focused Courses
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+                Programming, design, AI, finance, soft skills aur bahut kuch –
+                curated list jisse students genuinely upskill kar saken.
+              </p>
+            </motion.div>
 
-              {/* Course Info */}
-              <div className="p-4 flex flex-col flex-grow">
-                <h3 className="font-bold text-lg sm:text-xl text-gray-800">
-                  {course.title}
-                </h3>
-                <p className="text-sm text-gray-600">{course.instructor}</p>
-                <p className="text-sm text-gray-700 mt-2 line-clamp-2">
-                  {course.desc}
-                </p>
-
-                <div className="flex justify-between items-center mt-3 sm:mt-4">
-                  <span className="flex items-center text-yellow-500 font-semibold text-sm sm:text-base">
-                    <FaStar className="mr-1" /> {course.rating}
-                  </span>
-                  <span className="text-xs sm:text-sm text-gray-500">
-                    {course.duration}
-                  </span>
+            {/* Search + filters */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+              className="mt-8 max-w-4xl mx-auto space-y-4"
+            >
+              <div className="relative group">
+                <div className="absolute -inset-[1px] bg-gradient-to-r from-emerald-500 via-sky-500 to-cyan-400 opacity-60 blur group-hover:opacity-90 transition duration-500 rounded-2xl" />
+                <div className="relative flex items-center gap-2 bg-slate-900/85 rounded-2xl px-4 py-2.5 border border-slate-800">
+                  <LuSearch className="text-emerald-300 text-lg" />
+                  <input
+                    type="text"
+                    placeholder="Search by course, category, instructor…"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="w-full bg-transparent focus:outline-none text-sm sm:text-base placeholder:text-slate-500 text-slate-50"
+                  />
                 </div>
+              </div>
 
-                <motion.button
-                  onClick={()=>navigate(`/course/detail/${course.id}`)}
-                  whileHover={{ scale: 1.05 }}
-                  className="mt-4 w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 rounded-xl shadow hover:opacity-90 transition text-sm sm:text-base"
-                >
-                  View Details
-                </motion.button>
+              <div className="flex flex-wrap justify-center gap-2 text-xs sm:text-sm">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`px-3 py-1.5 rounded-full border transition ${
+                      activeCategory === cat
+                        ? "bg-emerald-500 text-white border-emerald-400 shadow-md shadow-emerald-500/40"
+                        : "bg-slate-900/80 border-slate-700 text-slate-200 hover:border-emerald-400/60"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
               </div>
             </motion.div>
-          ))}
-      </section>
+          </div>
+        </section>
+
+        {/* Courses grid */}
+        <section className="border-b border-slate-800">
+          <div className="w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
+            <div className="max-w-6xl mx-auto">
+              <p className="text-xs sm:text-sm text-slate-400 mb-4">
+                Showing{" "}
+                <span className="text-emerald-300 font-semibold">
+                  {filteredCourses.length}
+                </span>{" "}
+                courses
+                {activeCategory !== "All" && <> in {activeCategory}</>}
+              </p>
+
+              <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-7">
+                {filteredCourses.map((course, index) => (
+                  <motion.div
+                    key={course.id}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.03, duration: 0.4 }}
+                    whileHover={{ y: -6, scale: 1.02 }}
+                    className="group relative"
+                  >
+                    <div className="absolute -inset-[1px] bg-gradient-to-br from-emerald-400 via-sky-400 to-cyan-400 opacity-0 group-hover:opacity-80 blur-lg transition duration-500 rounded-2xl" />
+
+                    <div className="relative h-full bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col shadow-[0_18px_40px_rgba(15,23,42,0.9)]">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-slate-950/80 border border-emerald-400/50 text-emerald-200">
+                          {course.category}
+                        </span>
+                        <span className="flex items-center text-amber-300 text-xs sm:text-sm font-semibold">
+                          <FaStar className="mr-1 text-amber-400" />
+                          {course.rating}
+                        </span>
+                      </div>
+
+                      <h3 className="font-semibold text-base sm:text-lg text-slate-50">
+                        {course.title}
+                      </h3>
+                      <p className="mt-1 text-[11px] sm:text-xs text-slate-400">
+                        by {course.instructor}
+                      </p>
+
+                      <p className="mt-3 text-xs sm:text-sm text-slate-300 line-clamp-3">
+                        {course.desc}
+                      </p>
+
+                      <div className="mt-3 flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
+                        <span className="px-2 py-1 rounded-full bg-slate-950/80 border border-slate-700">
+                          {course.duration}
+                        </span>
+                        <span className="text-emerald-300/90">
+                          Live · Projects · Certificate
+                        </span>
+                      </div>
+
+                      <motion.button
+                        onClick={() => navigate(`/course/detail/${course.id}`)}
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.97 }}
+                        className="mt-4 w-full relative overflow-hidden rounded-xl bg-gradient-to-r from-emerald-500 via-sky-500 to-cyan-400 text-white py-2.5 text-sm sm:text-base font-medium shadow-lg shadow-emerald-500/30"
+                      >
+                        <span className="relative z-10">View Details</span>
+                        <span className="pointer-events-none absolute inset-0 translate-x-[-120%] bg-gradient-to-r from-transparent via-white/45 to-transparent opacity-0 group-hover:opacity-100 group-hover:translate-x-[120%] transition duration-700" />
+                      </motion.button>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {filteredCourses.length === 0 && (
+                <p className="mt-10 text-center text-slate-400 text-sm">
+                  No courses found. Try another keyword or category.
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </div>

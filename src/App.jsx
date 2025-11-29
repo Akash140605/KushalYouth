@@ -1,3 +1,4 @@
+// src/App.jsx
 import React, { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { createBrowserRouter, RouterProvider, Navigate, useNavigate } from "react-router-dom";
@@ -39,6 +40,7 @@ import DirectHindiReport from "./components/HindiDiwas/DirectHindiReport";
 
 // ---------- ADMIN ----------
 import AdminDash from "./components/Admin/AdminDash";
+import QuizRegistrationForm from "./components/QuizRegistrationForm";
 
 // ---------- Quiz Schedule ----------
 const quizSchedule = {
@@ -97,7 +99,7 @@ const appRouter = createBrowserRouter([
 
   // Quiz Routes
   { path: "/quizzes", element: <QuizList quizSchedule={quizSchedule} registrationDeadline={registrationDeadline} /> },
-  { path: "/quiz-registration", element: <QuizRegistration quizSchedule={quizSchedule} /> },
+  { path: "/quiz-registration", element: <QuizRegistrationForm/> },
   { path: "/attempting-quiz/:id", element: <QuizQuestion /> },
   { path: "/result/:quizId", element: <QuizResult /> },
   { path: "/report/:quizId", element: <QuizReportCard /> },
@@ -134,6 +136,18 @@ function App() {
 
   useEffect(() => {
     dispatch(checkExpiry()); // Local expiry check
+
+    // ✅ Version-based storage clearing
+    const version = import.meta.env.VITE_APP_VERSION || "1.0.0";
+    const lastVersion = localStorage.getItem("_app_version");
+
+    if (lastVersion !== version) {
+      console.log(`🔄 Version changed from ${lastVersion} to ${version}`);
+      localStorage.clear();
+      sessionStorage.clear();
+      localStorage.setItem("_app_version", version);
+      console.log("✅ Storage cleared due to version update");
+    }
   }, [dispatch]);
 
   return <RouterProvider router={appRouter} />;

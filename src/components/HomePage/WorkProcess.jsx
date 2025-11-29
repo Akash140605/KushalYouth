@@ -1,71 +1,78 @@
+// src/components/HomePage/WorkProcess.jsx
 import React from "react";
 import { motion } from "framer-motion";
 import { FaSearch, FaChalkboardTeacher, FaCertificate } from "react-icons/fa";
 
 const steps = [
   {
-    icon: <FaSearch size={30} />,
+    icon: <FaSearch size={24} />,
     title: "Find Course",
-    color: "from-blue-500 to-indigo-600",
+    desc: "Browse skill‑based and vocational programs curated for students.",
+    color: "from-emerald-400 to-cyan-400",
   },
   {
-    icon: <FaChalkboardTeacher size={30} />,
+    icon: <FaChalkboardTeacher size={24} />,
     title: "Book Your Seat",
-    color: "from-green-500 to-teal-500",
+    desc: "Reserve your slot, join batches and attend live / recorded sessions.",
+    color: "from-sky-400 to-indigo-400",
   },
   {
-    icon: <FaCertificate size={30} />,
+    icon: <FaCertificate size={24} />,
     title: "Get Certificate",
-    color: "from-orange-500 to-pink-500",
+    desc: "Finish quizzes, complete modules and earn shareable certificates.",
+    color: "from-amber-400 to-orange-400",
   },
 ];
 
 const WorkingProcess = () => {
   return (
-    <div className="bg-gray-50 py-20 px-6 md:px-12 text-center relative overflow-hidden">
-      {/* Background Accent */}
-      <div className="absolute top-0 left-0 w-72 h-72 bg-blue-200 rounded-full blur-3xl opacity-20 animate-pulse"></div>
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-pink-200 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+    <div className="relative rounded-3xl border border-slate-800 bg-slate-950/80 px-4 sm:px-6 md:px-8 py-10 md:py-12 overflow-hidden">
+      <div className="absolute -top-10 -left-10 w-60 h-60 bg-emerald-400/10 blur-3xl rounded-full" />
+      <div className="absolute -bottom-10 right-0 w-72 h-72 bg-indigo-500/10 blur-3xl rounded-full" />
 
-      {/* Heading */}
       <motion.h2
-        className="text-4xl font-extrabold text-gray-800 mb-2"
-        initial={{ opacity: 0, y: -40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
+        initial={{ opacity: 0, y: -30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        className="relative text-2xl md:text-3xl font-extrabold text-slate-50 mb-1 text-center"
       >
         Working Process for
       </motion.h2>
       <motion.h3
-        className="text-4xl font-extrabold bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent mb-14"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7, delay: 0.1 }}
+        className="relative text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-emerald-300 to-sky-300 bg-clip-text text-transparent mb-8 text-center"
       >
         Join & Benefits
       </motion.h3>
 
-      {/* Steps Flow */}
       <div className="relative max-w-5xl mx-auto">
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-16 md:gap-0 relative z-10">
+        <div className="grid md:grid-cols-3 gap-6">
           {steps.map((step, index) => (
             <motion.div
-              key={index}
-              className="flex flex-col items-center text-center relative w-full"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: index * 0.3, duration: 0.6 }}
-              whileHover={{ scale: 1.1 }}
+              key={step.title}
+              initial={{ opacity: 0, scale: 0.85, y: 20 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.15 }}
+              whileHover={{ y: -6, rotateX: 3, rotateY: -3 }}
+              style={{ transformStyle: "preserve-3d" }}
+              className="relative flex flex-col items-center text-center px-4 py-5 rounded-2xl bg-slate-900/80 border border-slate-700 shadow-xl"
             >
               <div
-                className={`p-6 rounded-2xl shadow-xl bg-gradient-to-br ${step.color} text-white`}
+                className={`p-4 rounded-2xl bg-gradient-to-br ${step.color} text-slate-950 shadow-lg`}
               >
                 {step.icon}
               </div>
-              <h4 className="mt-4 text-lg font-semibold text-gray-800">
+              <h4 className="mt-4 text-base md:text-lg font-semibold text-slate-50">
                 {step.title}
               </h4>
+              <p className="mt-2 text-xs md:text-sm text-slate-300">
+                {step.desc}
+              </p>
             </motion.div>
           ))}
         </div>
